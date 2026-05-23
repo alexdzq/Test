@@ -1,0 +1,69 @@
+{
+  "meta": {"subject": "english", "grade": 9, "textbook": "沪教版英语", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "eng_9_001", "chapter": "中考阅读", "type": "single_choice", "difficulty": 2,
+      "content": "Read: 'Social media has changed the way people communicate. While it connects people worldwide, it can also lead to misunderstandings and cyberbullying. It is important to use social media responsibly.' What is the writer's attitude toward social media?",
+      "options": {"A": "Completely positive", "B": "Completely negative", "C": "Balanced - both positive and negative", "D": "Neutral with no opinion"},
+      "answer": "C",
+      "answer_detail": "The passage mentions both benefits (connects people worldwide) and drawbacks (misunderstandings, cyberbullying), showing a balanced perspective. 选 **C**。",
+      "knowledge_tags": ["阅读理解", "作者态度"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_002", "chapter": "虚拟语气", "type": "single_choice", "difficulty": 3,
+      "content": "If I _____ a bird, I _____ fly to you.",
+      "options": {"A": "am; will", "B": "were; would", "C": "was; will", "D": "be; would"},
+      "answer": "B",
+      "answer_detail": "虚拟语气（与现在事实相反的假设）：if 从句用过去式（were for all subjects），主句用 would/could/might + 动词原形。选 **B**。",
+      "knowledge_tags": ["虚拟语气", "if条件句"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_003", "chapter": "作文", "type": "fill_blank", "difficulty": 2,
+      "content": "完成句子（用 'not only...but also'）：She is not only smart _____ hardworking.",
+      "options": null,
+      "answer": "but also",
+      "answer_detail": "not only...but also 是固定搭配，意为「不仅…而且…」。not only smart but also hardworking（不仅聪明而且勤奋）。",
+      "knowledge_tags": ["关联词", "not only but also"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_004", "chapter": "中考词汇", "type": "single_choice", "difficulty": 2,
+      "content": "Choose the word that best completes: 'The scientist made a great _____ that changed the world of medicine.'",
+      "options": {"A": "discovery", "B": "invention", "C": "experiment", "D": "research"},
+      "answer": "A",
+      "answer_detail": "discovery = 发现（已存在但未知的事物）；invention = 发明（新创造的）。Scientists discover things in nature (like diseases, elements). 这里是医学领域的伟大**发现**。选 **A**。",
+      "knowledge_tags": ["discovery vs invention", "词汇辨析"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_005", "chapter": "时态综合", "type": "single_choice", "difficulty": 2,
+      "content": "By next July, he _____ in this company for 10 years.",
+      "options": {"A": "will work", "B": "will have worked", "C": "has worked", "D": "had worked"},
+      "answer": "B",
+      "answer_detail": "by + 将来时间，用**将来完成时**（will have + 过去分词）表示到将来某时间点将已完成的动作。选 **B**。",
+      "knowledge_tags": ["将来完成时", "时态"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_006", "chapter": "中考阅读", "type": "single_choice", "difficulty": 3,
+      "content": "Read: 'Electric cars are becoming popular. They produce less pollution than petrol cars. However, they are more expensive to buy, and charging stations are not always available in rural areas.' What is a disadvantage of electric cars mentioned?",
+      "options": {"A": "They pollute the environment", "B": "They are cheap but slow", "C": "Charging infrastructure is limited in rural areas", "D": "They are noisy"},
+      "answer": "C",
+      "answer_detail": "The passage states 'charging stations are not always available in rural areas' as a disadvantage. 选 **C**。",
+      "knowledge_tags": ["细节理解", "阅读理解"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_007", "chapter": "倒装句", "type": "single_choice", "difficulty": 3,
+      "content": "Not until he arrived home _____ that his wallet was missing.",
+      "options": {"A": "he realized", "B": "did he realize", "C": "he did realize", "D": "realized he"},
+      "answer": "B",
+      "answer_detail": "not until 放在句首时，主句需要**部分倒装**（助动词提前）。Not until he arrived home did he realize... 选 **B**。",
+      "knowledge_tags": ["倒装句", "not until"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_9_008", "chapter": "中考写作", "type": "fill_blank", "difficulty": 2,
+      "content": "将下列句子合并成一句（用 which）：'The book is very interesting. I bought it yesterday.'",
+      "options": null,
+      "answer": "The book which I bought yesterday is very interesting.",
+      "answer_detail": "用关系代词 which 将两句合并为定语从句：The book which I bought yesterday is very interesting. （which 可省略）",
+      "knowledge_tags": ["定语从句", "which"], "source": "local", "exam_year": null
+    }
+  ]
+}

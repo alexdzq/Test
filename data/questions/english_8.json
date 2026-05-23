@@ -1,0 +1,85 @@
+{
+  "meta": {"subject": "english", "grade": 8, "textbook": "沪教版英语", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "eng_8_001", "chapter": "现在完成时", "type": "single_choice", "difficulty": 1,
+      "content": "She _____ never _____ to Paris before.",
+      "options": {"A": "has; been", "B": "have; been", "C": "has; go", "D": "have; went"},
+      "answer": "A",
+      "answer_detail": "现在完成时：have/has + 过去分词。主语 She 是第三人称单数，用 has；go 的过去分词是 been（表示去过某地）。选 **A**。",
+      "knowledge_tags": ["现在完成时", "have/has been"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_002", "chapter": "被动语态", "type": "single_choice", "difficulty": 2,
+      "content": "The book _____ by millions of people every year.",
+      "options": {"A": "reads", "B": "is read", "C": "read", "D": "was read"},
+      "answer": "B",
+      "answer_detail": "主语 The book 是受动者（被阅读），用被动语态：be + 过去分词。every year 表示习惯，用一般现在时，so is read。选 **B**。",
+      "knowledge_tags": ["被动语态", "一般现在时被动"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_003", "chapter": "情态动词", "type": "single_choice", "difficulty": 1,
+      "content": "You _____ be tired. You've been working for 10 hours!",
+      "options": {"A": "can", "B": "must", "C": "might", "D": "should"},
+      "answer": "B",
+      "answer_detail": "must 表示有把握的推测（一定）。工作了10小时，一定累了，用 must。can 表能力，might 表可能性低，should 表应该。选 **B**。",
+      "knowledge_tags": ["情态动词", "must推测"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_004", "chapter": "定语从句", "type": "single_choice", "difficulty": 2,
+      "content": "The girl _____ is standing at the door is my sister.",
+      "options": {"A": "who", "B": "which", "C": "whom", "D": "whose"},
+      "answer": "A",
+      "answer_detail": "定语从句修饰人（the girl），关系代词用 who 或 that；从句中 who 作主语（is standing）。选 **A**。",
+      "knowledge_tags": ["定语从句", "关系代词who"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_005", "chapter": "词汇", "type": "fill_blank", "difficulty": 2,
+      "content": "用所给词的适当形式填空：She is one of the _____ (success) women in this city.",
+      "options": null,
+      "answer": "most successful",
+      "answer_detail": "one of the + 最高级 + 复数名词。successful 的最高级是 most successful。",
+      "knowledge_tags": ["最高级", "one of the"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_006", "chapter": "阅读理解", "type": "single_choice", "difficulty": 2,
+      "content": "Read: 'Scientists say that exercise has many benefits. It helps control weight, reduces stress, and improves mood. Even a 30-minute walk each day can make a big difference.' What is the main idea?",
+      "options": {"A": "Walking is the best exercise", "B": "Exercise has many health benefits", "C": "Scientists study stress", "D": "30 minutes is enough sleep"},
+      "answer": "B",
+      "answer_detail": "The passage talks about multiple benefits of exercise (weight, stress, mood), so the main idea is that exercise has many health benefits. 选 **B**。",
+      "knowledge_tags": ["阅读主旨", "阅读理解"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_007", "chapter": "宾语从句", "type": "single_choice", "difficulty": 2,
+      "content": "He asked me _____ I had finished my homework.",
+      "options": {"A": "that", "B": "if", "C": "what", "D": "which"},
+      "answer": "B",
+      "answer_detail": "宾语从句表示疑问（是否完成了）用 if 或 whether 引导（一般疑问句变宾语从句）。选 **B**。",
+      "knowledge_tags": ["宾语从句", "if/whether"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_008", "chapter": "非谓语动词", "type": "single_choice", "difficulty": 2,
+      "content": "I enjoy _____ music in my spare time.",
+      "options": {"A": "listen to", "B": "to listen to", "C": "listening to", "D": "listened to"},
+      "answer": "C",
+      "answer_detail": "enjoy 后接动词时，用 V-ing（动名词）形式：enjoy doing sth.。选 **C**。",
+      "knowledge_tags": ["非谓语动词", "enjoy doing"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_009", "chapter": "词汇", "type": "single_choice", "difficulty": 1,
+      "content": "Which word is an antonym of 'generous'?",
+      "options": {"A": "kind", "B": "selfish", "C": "honest", "D": "brave"},
+      "answer": "B",
+      "answer_detail": "generous = 慷慨大方，反义词是 selfish（自私的）。kind = 善良，honest = 诚实，brave = 勇敢。选 **B**。",
+      "knowledge_tags": ["反义词", "性格词汇"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "eng_8_010", "chapter": "时态综合", "type": "fill_blank", "difficulty": 2,
+      "content": "By the time she arrived, the meeting _____ (already/start).",
+      "options": null,
+      "answer": "had already started",
+      "answer_detail": "by the time + 一般过去时，主句用**过去完成时**（had + 过去分词）表示在过去某时间点之前已完成的动作。填 had already started。",
+      "knowledge_tags": ["过去完成时", "时态"], "source": "local", "exam_year": null
+    }
+  ]
+}

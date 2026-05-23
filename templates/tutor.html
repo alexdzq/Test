@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}AI 辅导 · {{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="/student/{{ student.id }}/dashboard" class="text-gray-400 hover:text-gray-600">← 返回</a>
+    <h1 class="text-xl font-bold text-gray-800">AI 辅导老师</h1>
+    {% if not ai_enabled %}
+    <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full">
+      ⚠️ 配置 ANTHROPIC_API_KEY 后启用完整 AI 功能
+    </span>
+    {% endif %}
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- 侧边栏：科目选择和题目 -->
+    <div class="lg:col-span-1 space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <h3 class="text-sm font-medium text-gray-600 mb-3">选择科目</h3>
+        <div class="space-y-1">
+          {% for code in subjects %}
+          <button onclick="setSubject('{{ code }}')"
+                  id="subBtn_{{ code }}"
+                  class="w-full text-left px-3 py-2 rounded-xl text-sm transition-colors
+                  {% if subject == code %}bg-indigo-50 text-indigo-700 font-medium{% else %}text-gray-600 hover:bg-gray-50{% endif %}">
+            {{ subject_map.get(code, code) }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if question %}
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <h3 class="text-sm font-medium text-gray-600 mb-2">当前题目</h3>
+        <div class="text-sm text-gray-700 leading-relaxed" id="sideQuestion">
+          {{ question.content }}
+        </div>
+        <div class="mt-2 text-xs text-gray-400">{{ question.chapter }} · 难度 {{ question.difficulty }}</div>
+      </div>
+      {% endif %}
+
+      <div class="bg-indigo-50 rounded-2xl p-4 text-xs text-indigo-600">
+        <p class="font-medium mb-1">💡 可以这样问老师：</p>
+        <ul class="space-y-1 text-indigo-500">
+          <li>• "这道题的思路是什么？"</li>
+          <li>• "为什么答案是 B？"</li>
+          <li>• "解释一下一元二次方程"</li>
+          <li>• "给我出一道类似的题"</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 对话区 -->
+    <div class="lg:col-span-2 flex flex-col">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col" style="height: 600px;">
+        <!-- 对话历史 -->
+        <div id="chatHistory" class="flex-1 overflow-y-auto p-4 space-y-4">
+          <div class="text-center text-sm text-gray-400 py-4">
+            👋 你好！我是你的{{ subject_map.get(subject, subject) }}辅导老师。有什么不明白的都可以问我！
+          </div>
+        </div>
+
+        <!-- 输入区 -->
+        <div class="border-t border-gray-100 p-4">
+          <div class="flex gap-2">
+            <input type="text" id="messageInput"
+                   placeholder="输入你的问题..."
+                   class="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                   onkeydown="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()"
+                    id="sendBtn"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              发送
+            </button>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <button onclick="setQuickMsg('请给我一个提示，不要直接告诉我答案')"
+                    class="text-xs text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition-colors">
+              💡 给个提示
+            </button>
+            <button onclick="setQuickMsg('请完整讲解这道题的解题步骤')"
+                    class="text-xs text-green-600 bg-green-50 hover:bg-green-100 px-3 py-1 rounded-full transition-colors">
+              📖 完整讲解
+            </button>
+            <button onclick="setQuickMsg('这个知识点的规律是什么？如何记忆？')"
+                    class="text-xs text-orange-600 bg-orange-50 hover:bg-orange-100 px-3 py-1 rounded-full transition-colors">
+              🧠 知识点
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/tutor.js"></script>
+<script>
+const STUDENT_ID = {{ student.id }};
+const STUDENT_NAME = '{{ student.name }}';
+let currentSubject = '{{ subject }}';
+let currentQuestionId = '{{ question.id if question else "" }}';
+let conversationId = null;
+</script>
+{% endblock %}

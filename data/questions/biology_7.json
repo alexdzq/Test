@@ -1,0 +1,55 @@
+{
+  "meta": {"subject": "biology", "grade": 7, "textbook": "苏科版", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "bio_7_001", "chapter": "细胞", "type": "single_choice", "difficulty": 1,
+      "content": "细胞的生命活动的控制中心是（　）",
+      "options": {"A": "细胞膜", "B": "细胞质", "C": "细胞核", "D": "线粒体"},
+      "answer": "C",
+      "answer_detail": "细胞核是细胞的控制中心，含有DNA（遗传物质），控制细胞的生命活动和遗传。选 **C**。",
+      "knowledge_tags": ["细胞结构", "细胞核"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "bio_7_002", "chapter": "植物", "type": "single_choice", "difficulty": 1,
+      "content": "植物光合作用的场所是（　）",
+      "options": {"A": "线粒体", "B": "叶绿体", "C": "细胞核", "D": "液泡"},
+      "answer": "B",
+      "answer_detail": "植物光合作用（将光能转化为化学能，合成有机物）发生在**叶绿体**中。线粒体是细胞呼吸的场所。选 **B**。",
+      "knowledge_tags": ["光合作用", "叶绿体"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "bio_7_003", "chapter": "植物", "type": "fill_blank", "difficulty": 1,
+      "content": "植物光合作用的总方程式（文字表达）：$CO_2$ + $H_2O$ $\\xrightarrow{光}$ ___ + ___",
+      "options": null,
+      "answer": "有机物（葡萄糖）；O₂",
+      "answer_detail": "光合作用：$6CO_2 + 6H_2O \\xrightarrow{光，叶绿体} C_6H_{12}O_6 + 6O_2$\n\n即：二氧化碳 + 水 → 有机物（葡萄糖）+ 氧气",
+      "knowledge_tags": ["光合作用方程"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "bio_7_004", "chapter": "人体", "type": "single_choice", "difficulty": 2,
+      "content": "人体消化食物的器官中，小肠的主要功能是（　）",
+      "options": {
+        "A": "储存食物",
+        "B": "初步消化蛋白质",
+        "C": "消化和吸收营养物质",
+        "D": "分泌胆汁"
+      },
+      "answer": "C",
+      "answer_detail": "小肠是消化食物和吸收营养的主要场所（面积大，约200㎡，有丰富的消化酶和毛细血管）。胃初步消化蛋白质；胆囊储存胆汁。选 **C**。",
+      "knowledge_tags": ["消化系统", "小肠功能"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "bio_7_005", "chapter": "细胞", "type": "single_choice", "difficulty": 2,
+      "content": "下列关于细胞分裂的说法，正确的是（　）",
+      "options": {
+        "A": "细胞分裂时，染色体数目减半",
+        "B": "细胞分裂产生的子细胞染色体数与亲代相同",
+        "C": "细胞分裂只在植物中发生",
+        "D": "细胞分裂的结果是细胞数目减少"
+      },
+      "answer": "B",
+      "answer_detail": "有丝分裂（普通细胞分裂）：DNA先复制，分裂后每个子细胞含有与亲代相同数目的染色体。染色体减半发生在减数分裂（形成生殖细胞时）。选 **B**。",
+      "knowledge_tags": ["细胞分裂", "染色体"], "source": "local", "exam_year": null
+    }
+  ]
+}

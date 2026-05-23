@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "subject": "chinese",
+    "grade": 9,
+    "textbook": "部编版",
+    "version": "2024-01"
+  },
+  "questions": [
+    {
+      "id": "chn_9_001",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "范仲淹《岳阳楼记》中，表达作者政治抱负的千古名句是「___________，___________」。",
+      "options": null,
+      "answer": "先天下之忧而忧，后天下之乐而乐",
+      "answer_detail": "《岳阳楼记》结尾「先天下之忧而忧，后天下之乐而乐」，意为在天下人忧愁之前先忧愁，在天下人快乐之后才快乐，表达了范仲淹忧国忧民的崇高情怀。",
+      "knowledge_tags": [
+        "岳阳楼记",
+        "范仲淹",
+        "名句"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_9_002",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "欧阳修《醉翁亭记》中，点明全文主旨的句子是「___________」。",
+      "options": null,
+      "answer": "醉翁之意不在酒，在乎山水之间也",
+      "answer_detail": "「醉翁之意不在酒，在乎山水之间也」点明欧阳修寄情山水的志趣，后衍生成语「醉翁之意不在酒」，意指真实目的不在表面所说之处。",
+      "knowledge_tags": [
+        "醉翁亭记",
+        "欧阳修",
+        "主旨"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_9_003",
+      "chapter": "中考写作",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "关于上海中考作文评分，以下说法正确的是（　）",
+      "options": {
+        "A": "字数越多越好，没有上限",
+        "B": "只要内容充实，语言可以不规范",
+        "C": "中心明确、材料丰富、语言流畅是高分关键",
+        "D": "开头要长，结尾要短"
+      },
+      "answer": "C",
+      "answer_detail": "上海中考作文评分重点：内容（中心明确、材料丰富）、语言（流畅、规范）、结构（完整、清晰）。选C。",
+      "knowledge_tags": [
+        "作文技巧",
+        "中考写作"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_9_004",
+      "chapter": "文言文",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "《出师表》中，诸葛亮向刘禅提出的三条建议中，最重要的是（　）",
+      "options": {
+        "A": "开张圣听，广开言路",
+        "B": "宫中府中，俱为一体",
+        "C": "亲贤臣，远小人",
+        "D": "以上均同等重要"
+      },
+      "answer": "C",
+      "answer_detail": "诸葛亮三条建议：①广开言路；②赏罚公平；③**亲贤远佞**。他最后特别强调「亲贤臣，远小人，此先汉所以兴隆也」，可见最重视这一条。选C。",
+      "knowledge_tags": [
+        "出师表",
+        "诸葛亮",
+        "文言文理解"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_9_005",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "content": "李白《行路难》中，表达诗人乐观进取、相信理想终将实现的名句是「___________，___________」。",
+      "options": null,
+      "answer": "长风破浪会有时，直挂云帆济沧海",
+      "answer_detail": "这两句是《行路难》的结尾：终有一天我将乘长风破万里浪，挂起云帆渡过沧海。表达诗人在困境中不屈服、积极向上的精神。",
+      "knowledge_tags": [
+        "行路难",
+        "李白",
+        "名句默写"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_9_006",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 3,
+      "content": "阅读议论文时，「论点、论据、论证」三要素中，论点的特征是（　）",
+      "options": {
+        "A": "是事实材料，可以是具体事例",
+        "B": "是作者的主张和看法，是一个判断句",
+        "C": "是说明道理的方法",
+        "D": "可以是问句或感叹句"
+      },
+      "answer": "B",
+      "answer_detail": "论点是作者对议题的**主张和看法**，通常是一个明确的判断句（肯定或否定某事）。论据是支撑论点的材料，论证是用论据证明论点的过程。选B。",
+      "knowledge_tags": [
+        "议论文",
+        "论点论据论证"
+      ],
+      "source": "local",
+      "exam_year": null
+    }
+  ]
+}

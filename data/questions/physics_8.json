@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "subject": "physics",
+    "grade": 8,
+    "textbook": "沪科版",
+    "version": "2024-01"
+  },
+  "questions": [
+    {
+      "id": "phy_8_001",
+      "chapter": "声学",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "声音传播需要（　）",
+      "options": {"A": "真空", "B": "介质（固体、液体或气体）", "C": "只能通过空气", "D": "电磁波"},
+      "answer": "B",
+      "answer_detail": "声音是机械波，传播需要**介质**（固体、液体、气体均可），在真空中不能传播。选 **B**。",
+      "knowledge_tags": ["声音传播", "声学"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_002",
+      "chapter": "声学",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "音调的高低取决于声源振动的（　）",
+      "options": {"A": "振幅", "B": "频率", "C": "速度", "D": "响度"},
+      "answer": "B",
+      "answer_detail": "音调（高低）由振动**频率**决定：频率越高，音调越高；振幅决定响度（音量大小）。选 **B**。",
+      "knowledge_tags": ["音调", "频率", "声学三要素"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_003",
+      "chapter": "光学",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "光在真空中的传播速度约为（　）",
+      "options": {"A": "$3\\times10^8$ m/s", "B": "$3\\times10^6$ m/s", "C": "$340$ m/s", "D": "$3\\times10^{10}$ m/s"},
+      "answer": "A",
+      "answer_detail": "光在真空中的速度约为 $3\\times10^8$ m/s（30万千米每秒）。340 m/s 是声音在空气中的速度。选 **A**。",
+      "knowledge_tags": ["光速", "光学"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_004",
+      "chapter": "光学",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "平面镜成像的特点是（　）",
+      "options": {
+        "A": "实像，等大，正立",
+        "B": "虚像，等大，正立",
+        "C": "实像，放大，倒立",
+        "D": "虚像，放大，正立"
+      },
+      "answer": "B",
+      "answer_detail": "平面镜成像：**虚像**（光线不实际汇聚）、**等大**（像与物等大）、**正立**（不倒置），且像与物关于镜面对称。选 **B**。",
+      "knowledge_tags": ["平面镜成像", "虚像实像"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_005",
+      "chapter": "光学",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "凸透镜成像中，当物距 $u > 2f$ 时，成（　）",
+      "options": {
+        "A": "正立放大虚像",
+        "B": "倒立缩小实像",
+        "C": "倒立放大实像",
+        "D": "正立等大实像"
+      },
+      "answer": "B",
+      "answer_detail": "凸透镜成像规律：\n- $u > 2f$：倒立、**缩小**、实像（像在 $f < v < 2f$ 之间）\n- $f < u < 2f$：倒立、放大、实像\n- $u < f$：正立、放大、虚像\n\n选 **B**。",
+      "knowledge_tags": ["凸透镜成像", "透镜规律"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_006",
+      "chapter": "运动学",
+      "type": "calculation",
+      "difficulty": 1,
+      "content": "一辆汽车以 $60$ km/h 的速度匀速行驶，行驶 $2$ 小时，走了多少千米？",
+      "options": null,
+      "answer": "120 km",
+      "answer_detail": "速度公式：$s = vt = 60 \\text{ km/h} \\times 2 \\text{ h} = 120 \\text{ km}$",
+      "knowledge_tags": ["速度公式", "匀速运动"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_007",
+      "chapter": "运动学",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列关于参考系的说法正确的是（　）",
+      "options": {
+        "A": "描述运动时，参考系必须选地面",
+        "B": "选择不同参考系，同一物体的运动状态可能不同",
+        "C": "运动是绝对的，静止是相对的",
+        "D": "参考系必须是静止不动的"
+      },
+      "answer": "B",
+      "answer_detail": "运动和静止都是相对的，选择不同参考系，同一物体的运动状态可以不同（如坐在车里的人，对车静止，对地运动）。选 **B**。",
+      "knowledge_tags": ["参考系", "运动相对性"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_008",
+      "chapter": "声学",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "噪音的危害中，60~70 dB 的噪音会（　）",
+      "options": {
+        "A": "影响睡眠和休息",
+        "B": "损伤听力",
+        "C": "导致心脏病",
+        "D": "没有影响"
+      },
+      "answer": "A",
+      "answer_detail": "噪音危害分级：30~40 dB 是安静环境；60~70 dB 会**影响睡眠和休息**；70~90 dB 会影响工作学习；超过 90 dB 会损伤听力。选 **A**。",
+      "knowledge_tags": ["噪音危害", "分贝"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_009",
+      "chapter": "光学",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "光的折射现象中，光从空气斜射入水中时（　）",
+      "options": {
+        "A": "折射角等于入射角",
+        "B": "折射角大于入射角",
+        "C": "折射角小于入射角",
+        "D": "不发生折射"
+      },
+      "answer": "C",
+      "answer_detail": "光从光疏介质（空气）射入光密介质（水）时，折射角**小于**入射角（折射光线向法线靠近）。选 **C**。",
+      "knowledge_tags": ["光的折射", "折射定律"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_010",
+      "chapter": "热学",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列物态变化中，属于液化的是（　）",
+      "options": {
+        "A": "冰雪融化成水",
+        "B": "水蒸气遇冷变成水珠",
+        "C": "水变成水蒸气",
+        "D": "冰直接变成水蒸气"
+      },
+      "answer": "B",
+      "answer_detail": "液化：气态→液态。水蒸气遇冷变成水珠是**液化**。A是熔化，C是汽化，D是升华。选 **B**。",
+      "knowledge_tags": ["物态变化", "液化"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_011",
+      "chapter": "热学",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "content": "晶体熔化时温度___（填「升高」/「不变」/「降低」），该过程需要___（填「吸热」/「放热」）。",
+      "options": null,
+      "answer": "不变；吸热",
+      "answer_detail": "晶体有固定熔点，熔化过程中持续吸热但温度**不变**（在熔点处保持稳定，直到全部熔化）。",
+      "knowledge_tags": ["晶体熔化", "熔点", "吸放热"],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "phy_8_012",
+      "chapter": "运动学",
+      "type": "calculation",
+      "difficulty": 2,
+      "content": "某同学跑步400 m，用时80 s，求平均速度（单位：m/s）。",
+      "options": null,
+      "answer": "5 m/s",
+      "answer_detail": "$v = \\dfrac{s}{t} = \\dfrac{400 \\text{ m}}{80 \\text{ s}} = 5 \\text{ m/s}$",
+      "knowledge_tags": ["速度计算", "平均速度"],
+      "source": "local",
+      "exam_year": null
+    }
+  ]
+}

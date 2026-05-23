@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ subject_name }} 练习{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="/student/{{ student.id }}/dashboard" class="text-gray-400 hover:text-gray-600">← 返回</a>
+    <h1 class="text-xl font-bold text-gray-800">
+      {{ subject_name }}练习{% if chapter %} · {{ chapter }}{% endif %}
+    </h1>
+  </div>
+
+  <!-- 练习区域 -->
+  <div id="startScreen" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+    <div class="text-5xl mb-4">📝</div>
+    <h2 class="text-xl font-semibold text-gray-800 mb-2">
+      {% if chapter %}{{ chapter }}{% else %}{{ subject_name }}综合练习{% endif %}
+    </h2>
+    <p class="text-gray-500 mb-6">每次10道题，系统自动调整难度</p>
+    <button onclick="startPractice()"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-semibold text-lg transition-colors">
+      开始练习
+    </button>
+  </div>
+
+  <div id="questionScreen" class="hidden">
+    <!-- 进度条 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+      <div class="flex justify-between text-sm text-gray-500 mb-2">
+        <span id="questionNum">第 1 题</span>
+        <span id="scoreDisplay">0 / 0</span>
+        <span id="timer">00:00</span>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-indigo-500 rounded-full transition-all" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- 题目卡片 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
+      <div class="flex gap-2 mb-3">
+        <span id="qDifficulty" class="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"></span>
+        <span id="qChapter" class="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600"></span>
+      </div>
+      <div id="questionContent" class="text-gray-800 text-lg leading-relaxed mb-6"></div>
+
+      <!-- 选择题选项 -->
+      <div id="choiceOptions" class="space-y-3 hidden"></div>
+
+      <!-- 填空/解答题 -->
+      <div id="textInput" class="hidden">
+        <input type="text" id="answerInput" placeholder="请输入答案..."
+               class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-400 text-lg">
+        <button onclick="submitAnswer()"
+                class="mt-3 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
+          提交答案
+        </button>
+      </div>
+    </div>
+
+    <!-- 解析区 -->
+    <div id="feedback" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
+        <div id="feedbackHeader" class="flex items-center gap-2 mb-3">
+          <span id="feedbackIcon" class="text-2xl"></span>
+          <span id="feedbackText" class="font-semibold text-lg"></span>
+        </div>
+        <div id="correctAnswer" class="text-sm text-gray-600 mb-3"></div>
+        <div id="answerDetail" class="prose prose-sm max-w-none text-gray-700 border-t border-gray-100 pt-3"></div>
+        <div class="mt-3 flex gap-2">
+          <button id="askAiBtn" onclick="askAI()" class="hidden bg-purple-100 hover:bg-purple-200 text-purple-700 px-4 py-2 rounded-xl text-sm font-medium transition-colors">
+            🤖 向 AI 老师提问
+          </button>
+          <button id="nextBtn" onclick="nextQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-xl text-sm font-medium transition-colors">
+            下一题 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成界面 -->
+  <div id="resultScreen" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+    <div class="text-5xl mb-4" id="resultEmoji">🎉</div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">练习完成！</h2>
+    <div id="resultStats" class="text-gray-600 mb-6"></div>
+    <div class="flex gap-3 justify-center">
+      <button onclick="startPractice()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
+        再来一组
+      </button>
+      <a href="/student/{{ student.id }}/dashboard" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-2.5 rounded-xl font-medium transition-colors">
+        返回主控台
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/practice.js"></script>
+<script>
+const STUDENT_ID = {{ student.id }};
+const SUBJECT = '{{ subject }}';
+const SUBJECT_NAME = '{{ subject_name }}';
+const GRADE = {{ student.grade }};
+const CHAPTER = '{{ chapter }}';
+const AI_ENABLED = {{ 'true' if ai_enabled else 'false' }};
+</script>
+{% endblock %}

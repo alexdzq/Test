@@ -1,0 +1,50 @@
+{
+  "meta": {"subject": "geography", "grade": 7, "textbook": "人教版", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "geo_7_001", "chapter": "地球与地图", "type": "single_choice", "difficulty": 1,
+      "content": "地球的形状是（　）",
+      "options": {"A": "正球体", "B": "两极稍扁、赤道略鼓的不规则椭球体", "C": "完全扁平的圆饼", "D": "圆柱体"},
+      "answer": "B",
+      "answer_detail": "地球是一个**两极稍扁、赤道略鼓**的不规则椭球体（赤道半径约6378 km，极半径约6357 km）。选 **B**。",
+      "knowledge_tags": ["地球形状"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "geo_7_002", "chapter": "地球与地图", "type": "single_choice", "difficulty": 1,
+      "content": "本初子午线（0°经线）穿过的城市是（　）",
+      "options": {"A": "北京", "B": "纽约", "C": "伦敦", "D": "巴黎"},
+      "answer": "C",
+      "answer_detail": "本初子午线（0°经线）穿过英国**伦敦**格林尼治天文台，是东西经度的划分起点。选 **C**。",
+      "knowledge_tags": ["本初子午线", "经纬度"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "geo_7_003", "chapter": "大洲大洋", "type": "single_choice", "difficulty": 1,
+      "content": "世界上面积最大的大洲是（　）",
+      "options": {"A": "非洲", "B": "亚洲", "C": "北美洲", "D": "欧洲"},
+      "answer": "B",
+      "answer_detail": "七大洲面积排列：亚洲（4400万km²）> 非洲 > 北美洲 > 南美洲 > 南极洲 > 欧洲 > 大洋洲。**亚洲**最大。选 **B**。",
+      "knowledge_tags": ["七大洲", "面积排列"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "geo_7_004", "chapter": "气候", "type": "single_choice", "difficulty": 2,
+      "content": "热带雨林气候的特征是（　）",
+      "options": {
+        "A": "全年高温，降水集中在夏季",
+        "B": "全年高温多雨，没有明显干湿季",
+        "C": "夏季高温，冬季寒冷干燥",
+        "D": "全年寒冷少雨"
+      },
+      "answer": "B",
+      "answer_detail": "热带雨林气候（主要在赤道附近）：**全年高温，降水丰富（年降水量超过2000mm），没有明显干湿季**，每天午后有对流雨。选 **B**。",
+      "knowledge_tags": ["热带雨林气候", "气候类型"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "geo_7_005", "chapter": "大洲大洋", "type": "fill_blank", "difficulty": 1,
+      "content": "世界上最大的大洋是___洋，最深的海沟是___海沟。",
+      "options": null,
+      "answer": "太平；马里亚纳",
+      "answer_detail": "太平洋是世界最大的大洋（占地球表面积约46%）。马里亚纳海沟是世界最深处，最深约11034米，位于太平洋西部。",
+      "knowledge_tags": ["四大洋", "太平洋", "马里亚纳海沟"], "source": "local", "exam_year": null
+    }
+  ]
+}

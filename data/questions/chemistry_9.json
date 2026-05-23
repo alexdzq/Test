@@ -1,0 +1,74 @@
+{
+  "meta": {"subject": "chemistry", "grade": 9, "textbook": "沪教版化学", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "chem_9_001", "chapter": "物质的变化", "type": "single_choice", "difficulty": 1,
+      "content": "下列变化属于化学变化的是（　）",
+      "options": {"A": "冰雪融化", "B": "木柴燃烧", "C": "玻璃破碎", "D": "食盐溶解"},
+      "answer": "B",
+      "answer_detail": "化学变化：有新物质生成。木柴燃烧生成CO₂和H₂O，是化学变化。A、C、D只是形态或状态改变，无新物质生成，是物理变化。选 **B**。",
+      "knowledge_tags": ["化学变化与物理变化"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_002", "chapter": "原子结构", "type": "single_choice", "difficulty": 1,
+      "content": "原子的质量主要集中在（　）",
+      "options": {"A": "电子", "B": "原子核（质子和中子）", "C": "核外空间", "D": "中子层"},
+      "answer": "B",
+      "answer_detail": "原子由原子核和核外电子组成。质子和中子质量较大，集中在**原子核**中；电子质量极小（约为质子的1/1836）可忽略。选 **B**。",
+      "knowledge_tags": ["原子结构", "质量分布"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_003", "chapter": "化学方程式", "type": "fill_blank", "difficulty": 2,
+      "content": "写出水电解的化学方程式：$2H_2O \\xrightarrow{\\text{电解}} $ ___",
+      "options": null,
+      "answer": "2H₂↑ + O₂↑",
+      "answer_detail": "水电解：$2H_2O \\xrightarrow{\\text{通电}} 2H_2\\uparrow + O_2\\uparrow$\n\n生成氢气和氧气的体积比为 2:1。",
+      "knowledge_tags": ["水的电解", "化学方程式配平"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_004", "chapter": "酸碱盐", "type": "single_choice", "difficulty": 2,
+      "content": "下列物质中，属于酸的是（　）",
+      "options": {"A": "NaOH", "B": "NaCl", "C": "HCl", "D": "Na₂SO₄"},
+      "answer": "C",
+      "answer_detail": "酸：电离时产生的阳离子全部是H⁺的化合物。HCl → H⁺ + Cl⁻，是酸。NaOH是碱，NaCl和Na₂SO₄是盐。选 **C**。",
+      "knowledge_tags": ["酸碱盐分类"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_005", "chapter": "化学计算", "type": "calculation", "difficulty": 2,
+      "content": "求18 g水（H₂O）中含有多少克氧元素？（H原子量=1，O原子量=16）",
+      "options": null,
+      "answer": "16g",
+      "answer_detail": "H₂O的摩尔质量：$2\\times1 + 16 = 18$ g/mol\n\n18 g H₂O = 1 mol H₂O\n\n每mol H₂O含1 mol O，即16 g O\n\n所以18 g水中含 **16 g** 氧元素。",
+      "knowledge_tags": ["化学计算", "摩尔质量"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_006", "chapter": "金属", "type": "single_choice", "difficulty": 1,
+      "content": "铁生锈的条件是（　）",
+      "options": {"A": "只需要水", "B": "只需要氧气", "C": "需要水和氧气同时存在", "D": "只需要二氧化碳"},
+      "answer": "C",
+      "answer_detail": "铁生锈（铁被氧化）需要**水和氧气同时存在**，只有水或只有氧气（如完全干燥或隔绝氧气）均不会生锈。选 **C**。",
+      "knowledge_tags": ["铁的锈蚀", "氧化反应"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_007", "chapter": "空气", "type": "fill_blank", "difficulty": 1,
+      "content": "空气中含量最多的气体是___，约占___%；其次是___，约占___%。",
+      "options": null,
+      "answer": "氮气（N₂）；78；氧气（O₂）；21",
+      "answer_detail": "空气成分（体积分数）：N₂约78%，O₂约21%，稀有气体约0.94%，CO₂约0.03%，其他约0.03%。",
+      "knowledge_tags": ["空气组成"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "chem_9_008", "chapter": "物质的变化", "type": "single_choice", "difficulty": 2,
+      "content": "催化剂在化学反应中的作用是（　）",
+      "options": {
+        "A": "能加快反应速率，反应后质量减少",
+        "B": "能改变反应速率，本身化学性质不变",
+        "C": "能使反应放出更多热量",
+        "D": "只能加快，不能减慢反应"
+      },
+      "answer": "B",
+      "answer_detail": "催化剂能**改变**（加快或减慢）化学反应速率，且反应前后**自身质量和化学性质不变**。选 **B**。",
+      "knowledge_tags": ["催化剂"], "source": "local", "exam_year": null
+    }
+  ]
+}

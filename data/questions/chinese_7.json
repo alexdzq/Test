@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "subject": "chinese",
+    "grade": 7,
+    "textbook": "部编版",
+    "version": "2024-01"
+  },
+  "questions": [
+    {
+      "id": "chn_7_001",
+      "chapter": "字词基础",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列词语中，加点字注音完全正确的一项是（　）",
+      "options": {
+        "A": "骸骨（hái gǔ）",
+        "B": "澄澈（chéng chè）",
+        "C": "怅惘（chàng wàng）",
+        "D": "坍塌（dān tā）"
+      },
+      "answer": "B",
+      "answer_detail": "A：骸（hái）正确。B：澄（chéng）澈（chè）正确。C：怅（chàng）惘（wǎng，不是wàng）有误。D：坍（tān，不是dān）有误。选B。",
+      "knowledge_tags": [
+        "字音",
+        "多音字"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_002",
+      "chapter": "字词基础",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列词语书写全部正确的一项是（　）",
+      "options": {
+        "A": "安祥　鉴赏",
+        "B": "寒暄　宽慰",
+        "C": "沧桑　摇蓝",
+        "D": "感概　渲泄"
+      },
+      "answer": "B",
+      "answer_detail": "A：应为「安详」；C：应为「摇篮」；D：应为「感慨」「宣泄」。B「寒暄」「宽慰」书写正确。选B。",
+      "knowledge_tags": [
+        "字形",
+        "词语辨析"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_003",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "王湾《次北固山下》中，表现时序交替、新旧更迭的名句是「___________，___________」。",
+      "options": null,
+      "answer": "海日生残夜，江春入旧年",
+      "answer_detail": "这两句诗出自王湾的《次北固山下》。「海日生残夜，江春入旧年」描写了在残夜将尽、旭日东升之际，旧年未逝、新春已到，表现出新旧更迭的自然规律。",
+      "knowledge_tags": [
+        "古诗词默写",
+        "王湾",
+        "次北固山下"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_004",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "马致远《天净沙·秋思》中，直接抒发游子思乡之情的句子是「___________，___________」。",
+      "options": null,
+      "answer": "夕阳西下，断肠人在天涯",
+      "answer_detail": "《天净沙·秋思》最后两句直接点题，「断肠人在天涯」写出了游子漂泊天涯、思念故乡的愁苦之情。",
+      "knowledge_tags": [
+        "古诗词默写",
+        "马致远",
+        "天净沙秋思"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_005",
+      "chapter": "文言文",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "《论语》中「学而不思则罔，思而不学则殆」的意思是（　）",
+      "options": {
+        "A": "只学习不思考会糊涂，只思考不学习会危险",
+        "B": "学习和思考是完全相同的",
+        "C": "先学习再思考，才能进步",
+        "D": "思考比学习更重要"
+      },
+      "answer": "A",
+      "answer_detail": "「罔」意为迷惑、糊涂，「殆」意为疑惑、危险。这句话说明学习与思考要相结合：只学不思则无所得，只思不学则危险。选A。",
+      "knowledge_tags": [
+        "论语",
+        "文言文理解",
+        "孔子"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_006",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "下列句子中，使用了比喻修辞手法的是（　）",
+      "options": {
+        "A": "春天来了，万物复苏。",
+        "B": "弯弯的月亮像一把镰刀挂在天上。",
+        "C": "春风又绿江南岸。",
+        "D": "桃花、杏花竞相开放。"
+      },
+      "answer": "B",
+      "answer_detail": "比喻：用「像、如、好比」等词将一事物比作另一事物。B句「月亮像一把镰刀」明确使用了比喻（明喻）。C是拟人（绿字），A、D是客观描述。选B。",
+      "knowledge_tags": [
+        "修辞手法",
+        "比喻"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_007",
+      "chapter": "字词基础",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "「精卫填海」出自《___________》，表达了______的精神。",
+      "options": null,
+      "answer": "山海经；坚持不懈（锲而不舍）",
+      "answer_detail": "「精卫填海」出自《山海经·北山经》，讲述精卫鸟衔石填海的故事，象征坚持不懈、矢志不渝的奋斗精神。",
+      "knowledge_tags": [
+        "神话故事",
+        "山海经",
+        "成语出处"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_008",
+      "chapter": "语法",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "下列句子中，没有语病的一项是（　）",
+      "options": {
+        "A": "通过这次活动，使同学们增长了见识。",
+        "B": "我们要防止类似事故不再发生。",
+        "C": "他虽然年龄不大，但知识却很渊博。",
+        "D": "我基本上把这道题全做完了。"
+      },
+      "answer": "C",
+      "answer_detail": "A：滥用介词「通过」导致主语缺失。B：「防止...不再发生」双重否定，应删去「不」。D：「基本上」与「全」矛盾。C语法正确，选C。",
+      "knowledge_tags": [
+        "病句辨析",
+        "语法"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_009",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "content": "李白《峨眉山月歌》中，描写峨眉山月映入嘉陵江的句子是「___________，___________」。",
+      "options": null,
+      "answer": "峨眉山月半轮秋，影入平羌江水流",
+      "answer_detail": "《峨眉山月歌》开篇两句：峨眉山上挂着半轮明月，月影映入了平羌江水之中，随水流淌。这描绘了一幅美丽的秋夜山水图。",
+      "knowledge_tags": [
+        "古诗词默写",
+        "李白"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_010",
+      "chapter": "文言文",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "《咏雪》中「撒盐空中差可拟」和「未若柳絮因风起」两种比喻，多数人认为后者更好，原因是（　）",
+      "options": {
+        "A": "柳絮比盐更常见",
+        "B": "柳絮因风起既写出了雪花的形态，又传递了冬末春来的气息",
+        "C": "盐是白色的，所以不够形象",
+        "D": "两者一样好"
+      },
+      "answer": "B",
+      "answer_detail": "「柳絮因风起」不仅形态上与飞雪相似（轻盈飘舞），还蕴含春意将至、冬雪消融的意境，富有美感。「撒盐」只写出了白色，缺乏意境。选B。",
+      "knowledge_tags": [
+        "咏雪",
+        "比喻",
+        "文言文"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_011",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "鲁迅《从百草园到三味书屋》中，百草园对于作者而言象征着（　）",
+      "options": {
+        "A": "勤奋学习的地方",
+        "B": "快乐自由的童年乐园",
+        "C": "封建教育的压迫",
+        "D": "严肃的成长环境"
+      },
+      "answer": "B",
+      "answer_detail": "百草园是鲁迅童年玩耍、探索自然的地方，充满了生机与乐趣，象征**快乐自由的童年时光**，与后来枯燥的三味书屋形成对比。选B。",
+      "knowledge_tags": [
+        "从百草园到三味书屋",
+        "鲁迅",
+        "主题理解"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_012",
+      "chapter": "字词基础",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "根据拼音写词语：qī liáng（____）；chóng dié（____）",
+      "options": null,
+      "answer": "凄凉；重叠",
+      "answer_detail": "qī liáng → 凄凉（形容环境冷清悲凉）；chóng dié → 重叠（互相叠压在一起）。",
+      "knowledge_tags": [
+        "拼音",
+        "词语书写"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_013",
+      "chapter": "语法",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列词语中，属于形容词的是（　）",
+      "options": {
+        "A": "跑步",
+        "B": "美丽",
+        "C": "书桌",
+        "D": "认真地"
+      },
+      "answer": "B",
+      "answer_detail": "形容词用来描述性质、状态。「美丽」描述事物的性质，是形容词。「跑步」是动词，「书桌」是名词，「认真地」是副词。选B。",
+      "knowledge_tags": [
+        "词性",
+        "形容词"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_014",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "content": "《论语·述而》中，孔子说「三人行，___________；择其善者而从之，___________」。",
+      "options": null,
+      "answer": "必有我师焉；其不善者而改之",
+      "answer_detail": "几个人一起走路，其中一定有值得我学习的老师；选择他们好的品质向他学习，对于他们不好的品质，则反省自己加以改正。",
+      "knowledge_tags": [
+        "论语默写",
+        "孔子"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_7_015",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 3,
+      "content": "阅读：「秋天来了，黄叶从树上飘落。一片叶子在空中旋转，像一只蝴蝶在翩翩起舞，最终轻盈地落在地面上。」文中使用的主要修辞手法是（　）",
+      "options": {
+        "A": "排比",
+        "B": "比喻和拟人",
+        "C": "夸张",
+        "D": "对偶"
+      },
+      "answer": "B",
+      "answer_detail": "「像一只蝴蝶」是**比喻**（明喻）；「翩翩起舞」将叶子拟人化，是**拟人**。该段同时使用了比喻和拟人。选B。",
+      "knowledge_tags": [
+        "修辞手法",
+        "比喻",
+        "拟人"
+      ],
+      "source": "local",
+      "exam_year": null
+    }
+  ]
+}

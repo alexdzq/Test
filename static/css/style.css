@@ -1,0 +1,33 @@
+/* 确保 MathJax 的行内公式正确显示 */
+mjx-container[jax="CHTML"] {
+  line-height: 1.5;
+}
+
+/* 练习页面选项按钮禁用状态 */
+.choice-btn:disabled {
+  cursor: default;
+}
+
+/* 进度条动画 */
+#progressBar {
+  transition: width 0.3s ease;
+}
+
+/* 对话内容样式 */
+.ai-content p { margin-bottom: 0.75rem; }
+.ai-content p:last-child { margin-bottom: 0; }
+.ai-content ul, .ai-content ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+.ai-content li { margin-bottom: 0.25rem; }
+.ai-content strong { font-weight: 600; color: #1f2937; }
+.ai-content code { background: #f3f4f6; padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.85em; }
+.ai-content blockquote { border-left: 3px solid #e5e7eb; padding-left: 1rem; color: #6b7280; }
+
+/* 日历格子 */
+#calendar > div {
+  aspect-ratio: 1;
+}
+
+/* 自定义滚动条 */
+#chatHistory::-webkit-scrollbar { width: 4px; }
+#chatHistory::-webkit-scrollbar-track { background: transparent; }
+#chatHistory::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 2px; }

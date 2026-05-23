@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}上海初中学习辅导{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+{% if student is defined %}
+<nav class="bg-white shadow-sm border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-indigo-600">📚 沪初辅导</a>
+    {% if student is defined %}
+    <div class="flex items-center gap-4 text-sm">
+      <span class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold"
+              style="background-color: {{ student.avatar_color }}">
+          {{ student.name[0] }}
+        </span>
+        <span class="text-gray-700 font-medium">{{ student.name }}</span>
+        <span class="text-gray-400">初{{ ["一","二","三"][student.grade-7] }}</span>
+      </span>
+      <a href="/student/{{ student.id }}/dashboard" class="text-indigo-600 hover:text-indigo-800">主控台</a>
+      <a href="/student/{{ student.id }}/wrong-book" class="text-orange-600 hover:text-orange-800">错题本</a>
+      <a href="/student/{{ student.id }}/progress" class="text-green-600 hover:text-green-800">进度</a>
+      <a href="/resources" class="text-gray-600 hover:text-gray-800">资源</a>
+    </div>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
+
+<main class="max-w-6xl mx-auto px-4 py-6">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center text-xs text-gray-400 py-4 mt-8 border-t border-gray-100">
+  沪初辅导系统 · 基于上海初中课程标准 · AI 辅导由 Claude 提供支持
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

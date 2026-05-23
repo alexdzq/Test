@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "subject": "chinese",
+    "grade": 8,
+    "textbook": "部编版",
+    "version": "2024-01"
+  },
+  "questions": [
+    {
+      "id": "chn_8_001",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "content": "杜甫《春望》中，表达诗人对家书珍贵的名句是「___________，___________」。",
+      "options": null,
+      "answer": "烽火连三月，家书抵万金",
+      "answer_detail": "《春望》中「烽火连三月，家书抵万金」：战火持续多月，一封家书胜过万两黄金，深刻表达了战乱年代亲情的珍贵。",
+      "knowledge_tags": [
+        "古诗词默写",
+        "杜甫",
+        "春望"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_002",
+      "chapter": "文言文",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "《桃花源记》中，作者陶渊明描绘桃花源的目的是（　）",
+      "options": {
+        "A": "写真实存在的世外仙境",
+        "B": "寄托对没有剥削和战乱的理想社会的向往",
+        "C": "描写渔夫迷路的故事",
+        "D": "赞美桃花的美丽"
+      },
+      "answer": "B",
+      "answer_detail": "陶渊明通过描绘桃花源中的美好生活（无战乱、无剥削、人人平等），寄托了他对**理想社会**的追求，是对黑暗现实的批判和逃避。选B。",
+      "knowledge_tags": [
+        "桃花源记",
+        "陶渊明",
+        "主旨"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_003",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "鲁迅《藤野先生》中，作者弃医从文的原因是（　）",
+      "options": {
+        "A": "医学太难学",
+        "B": "受到日本同学歧视",
+        "C": "看到国人看中国人被杀的麻木神情，认为唤醒国民精神比治病更重要",
+        "D": "藤野先生劝他改行"
+      },
+      "answer": "C",
+      "answer_detail": "鲁迅观看幻灯片，看到中国人麻木地围观同胞被杀，深感医学不能救国，决定用文学唤醒国民的精神。选C。",
+      "knowledge_tags": [
+        "藤野先生",
+        "鲁迅",
+        "弃医从文"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_004",
+      "chapter": "字词基础",
+      "type": "single_choice",
+      "difficulty": 1,
+      "content": "下列词语中，加点字解释有误的一项是（　）",
+      "options": {
+        "A": "络绎不绝：接连不断",
+        "B": "销声匿迹：消失，隐藏",
+        "C": "因地制宜：根据当地实际情况",
+        "D": "周而复始：无限循环，不知从哪里开始"
+      },
+      "answer": "D",
+      "answer_detail": "「周而复始」意为循环往复，从头开始（周：一圈，复：又，始：开始），强调循环的规律性，而非「不知从哪里开始」。选D。",
+      "knowledge_tags": [
+        "成语理解",
+        "词语解释"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_005",
+      "chapter": "古诗文",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "content": "《记承天寺夜游》中，苏轼将月色比作积水、竹柏影比作藻荇的句子是「___________」。",
+      "options": null,
+      "answer": "庭下如积水空明，水中藻、荇交横，盖竹柏影也",
+      "answer_detail": "苏轼用精妙的比喻：月光洒在庭院，如积水清澈透明；水中的藻、荇纵横交错，原来是竹子和柏树的影子。以实写虚，意境深远。",
+      "knowledge_tags": [
+        "记承天寺夜游",
+        "苏轼",
+        "名句默写"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_006",
+      "chapter": "语法",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "下列句子中，修辞手法判断正确的是（　）",
+      "options": {
+        "A": "「太阳从东方冉冉升起」——比喻",
+        "B": "「春蚕到死丝方尽，蜡炬成灰泪始干」——对偶、比喻",
+        "C": "「大漠孤烟直，长河落日圆」——夸张",
+        "D": "「明月几时有？把酒问青天」——设问"
+      },
+      "answer": "B",
+      "answer_detail": "「春蚕到死丝方尽，蜡炬成灰泪始干」：两句句式相同（对偶），且以春蚕、蜡炬比喻忠贞爱情（比喻），使用了**对偶和比喻**。选B。",
+      "knowledge_tags": [
+        "修辞手法",
+        "对偶",
+        "比喻"
+      ],
+      "source": "local",
+      "exam_year": null
+    },
+    {
+      "id": "chn_8_007",
+      "chapter": "现代文阅读",
+      "type": "single_choice",
+      "difficulty": 2,
+      "content": "朱自清《背影》中，父亲的「背影」在文中出现了几次？最令人感动的是哪次？（　）",
+      "options": {
+        "A": "2次，第一次",
+        "B": "4次，月台买橘时的背影",
+        "C": "3次，父亲离开时的背影",
+        "D": "4次，第一次出现时"
+      },
+      "answer": "B",
+      "answer_detail": "「背影」在文中共出现**4次**。最令人感动的是父亲在月台上笨拙地爬过铁道、为儿子买橘子时的背影，那一刻父爱的深沉令作者泪流满面。选B。",
+      "knowledge_tags": [
+        "背影",
+        "朱自清",
+        "文章理解"
+      ],
+      "source": "local",
+      "exam_year": null
+    }
+  ]
+}

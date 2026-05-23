@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} 的主控台{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-800">
+      你好，{{ student.name }}！👋
+    </h1>
+    <p class="text-gray-500 text-sm mt-1">初{{ ["一","二","三"][student.grade-7] }} · 今天继续加油！</p>
+  </div>
+  <div class="flex gap-2">
+    {% if due_review > 0 %}
+    <a href="/student/{{ student.id }}/wrong-book"
+       class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors">
+      📚 {{ due_review }} 道错题待复习
+    </a>
+    {% endif %}
+    <a href="/student/{{ student.id }}/tutor"
+       class="{% if ai_enabled %}bg-purple-600 hover:bg-purple-700{% else %}bg-gray-400{% endif %} text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors">
+      🤖 AI 辅导{% if not ai_enabled %} (未配置){% endif %}
+    </a>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for stat in subject_stats %}
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">{{ stat.icon }}</span>
+        <span class="font-semibold text-gray-800">{{ stat.name }}</span>
+      </div>
+      {% if stat.wrong_count > 0 %}
+      <span class="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">
+        {{ stat.wrong_count }} 错题
+      </span>
+      {% endif %}
+    </div>
+
+    {% if stat.total_done > 0 %}
+    <div class="mb-3">
+      <div class="flex justify-between text-xs text-gray-500 mb-1">
+        <span>已做 {{ stat.total_done }} 题</span>
+        <span>正确率 {{ stat.correct_rate }}%</span>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+        <div class="h-full rounded-full transition-all"
+             style="width: {{ stat.correct_rate }}%; background-color: {{ stat.color }}">
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-xs text-gray-400 mb-3">还没开始练习</p>
+    {% endif %}
+
+    <div class="flex gap-2">
+      <a href="/student/{{ student.id }}/subjects/{{ stat.code }}"
+         class="flex-1 text-center py-2 rounded-xl text-sm font-medium border border-gray-200 hover:bg-gray-50 text-gray-600 transition-colors">
+        选章节
+      </a>
+      <a href="/student/{{ student.id }}/practice/{{ stat.code }}"
+         class="flex-1 text-center py-2 rounded-xl text-sm font-medium text-white transition-colors"
+         style="background-color: {{ stat.color }}">
+        随机练习
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="mt-6 grid grid-cols-2 gap-4">
+  <a href="/student/{{ student.id }}/progress"
+     class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow flex items-center gap-3">
+    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-2xl">📊</div>
+    <div>
+      <div class="font-semibold text-gray-800">学习进度</div>
+      <div class="text-xs text-gray-400">查看各科完成情况和正确率</div>
+    </div>
+  </a>
+  <a href="/resources"
+     class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow flex items-center gap-3">
+    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl">🔗</div>
+    <div>
+      <div class="font-semibold text-gray-800">在线资源</div>
+      <div class="text-xs text-gray-400">国家平台、真题、专项资源</div>
+    </div>
+  </a>
+</div>
+{% endblock %}

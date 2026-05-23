@@ -1,0 +1,55 @@
+{
+  "meta": {"subject": "history", "grade": 7, "textbook": "部编版", "version": "2024-01"},
+  "questions": [
+    {
+      "id": "his_7_001", "chapter": "中国古代史", "type": "single_choice", "difficulty": 1,
+      "content": "中国第一个奴隶制王朝是（　）",
+      "options": {"A": "商朝", "B": "夏朝", "C": "西周", "D": "秦朝"},
+      "answer": "B",
+      "answer_detail": "夏朝（约公元前2070年，禹建立）是中国历史上第一个奴隶制王朝，结束了原始社会，开启了「家天下」的时代。选 **B**。",
+      "knowledge_tags": ["夏朝", "中国历史朝代"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "his_7_002", "chapter": "中国古代史", "type": "single_choice", "difficulty": 1,
+      "content": "秦朝统一中国的时间是（　）",
+      "options": {"A": "公元前476年", "B": "公元前221年", "C": "公元前206年", "D": "公元前202年"},
+      "answer": "B",
+      "answer_detail": "公元前221年，秦王嬴政灭六国，统一中国，建立秦朝，自称「始皇帝」。选 **B**。",
+      "knowledge_tags": ["秦朝统一", "嬴政"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "his_7_003", "chapter": "中国古代史", "type": "single_choice", "difficulty": 2,
+      "content": "汉武帝的\"推恩令\"主要是为了（　）",
+      "options": {
+        "A": "增加国家税收",
+        "B": "削弱诸侯王势力，加强中央集权",
+        "C": "促进民族融合",
+        "D": "扩大对外贸易"
+      },
+      "answer": "B",
+      "answer_detail": "推恩令（公元前127年）：要求诸侯王将土地分封给所有儿子，使诸侯国越分越小，从而**削弱地方势力，加强中央集权**。选 **B**。",
+      "knowledge_tags": ["汉武帝", "推恩令", "中央集权"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "his_7_004", "chapter": "中国古代史", "type": "fill_blank", "difficulty": 1,
+      "content": "丝绸之路的起点是___，张骞出使西域的时间是西汉___帝时期。",
+      "options": null,
+      "answer": "长安（西安）；汉武帝",
+      "answer_detail": "丝绸之路起点：汉朝都城**长安**（今西安）。张骞受汉武帝之命，于公元前138年和公元前119年两次出使西域，开辟了丝绸之路。",
+      "knowledge_tags": ["丝绸之路", "张骞", "汉武帝"], "source": "local", "exam_year": null
+    },
+    {
+      "id": "his_7_005", "chapter": "世界古代史", "type": "single_choice", "difficulty": 2,
+      "content": "古罗马的《十二铜表法》的历史意义是（　）",
+      "options": {
+        "A": "是世界上第一部成文法典",
+        "B": "保护了平民的基本权益，是罗马成文法的起点",
+        "C": "彻底废除了奴隶制",
+        "D": "统一了罗马帝国的法律"
+      },
+      "answer": "B",
+      "answer_detail": "《十二铜表法》（公元前449年）是罗马共和国的第一部成文法，刻在12块铜板上，**保护了平民的一些权益**，限制了贵族对法律的随意解释，是罗马法制建设的起点。选 **B**。",
+      "knowledge_tags": ["十二铜表法", "罗马法", "世界古代史"], "source": "local", "exam_year": null
+    }
+  ]
+}

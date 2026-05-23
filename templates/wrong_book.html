@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}错题本 · {{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-3">
+      <a href="/student/{{ student.id }}/dashboard" class="text-gray-400 hover:text-gray-600">← 返回</a>
+      <h1 class="text-xl font-bold text-gray-800">错题本</h1>
+    </div>
+    <div class="flex gap-3 text-sm">
+      <span class="text-orange-600 font-medium">{{ due_count }} 道待复习</span>
+      <span class="text-gray-400">共 {{ total_wrong }} 道未掌握</span>
+    </div>
+  </div>
+
+  <!-- 筛选 -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+    <div class="flex gap-2 flex-wrap">
+      <button onclick="filterSubject(null)"
+              id="filter_all"
+              class="px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white">
+        全部
+      </button>
+      {% for code in subjects %}
+      <button onclick="filterSubject('{{ code }}')"
+              id="filter_{{ code }}"
+              class="px-4 py-1.5 rounded-full text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+        {{ subject_map.get(code, code) }}
+      </button>
+      {% endfor %}
+      <div class="ml-auto">
+        <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+          <input type="checkbox" id="dueOnly" onchange="loadWrongBook()" class="rounded">
+          只看今日待复习
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 错题列表 -->
+  <div id="wrongList" class="space-y-4">
+    <div class="text-center text-gray-400 py-8">加载中...</div>
+  </div>
+
+  <!-- 分页 -->
+  <div id="pagination" class="flex justify-center gap-2 mt-4"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const STUDENT_ID = {{ student.id }};
+let currentSubject = null;
+let currentPage = 1;
+
+function filterSubject(code) {
+  currentSubject = code;
+  currentPage = 1;
+  document.querySelectorAll('[id^=filter_]').forEach(btn => {
+    btn.className = 'px-4 py-1.5 rounded-full text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors';
+  });
+  const activeId = code ? `filter_${code}` : 'filter_all';
+  document.getElementById(activeId).className = 'px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white';
+  loadWrongBook();
+}
+
+async function loadWrongBook() {
+  const dueOnly = document.getElementById('dueOnly').checked;
+  let url = `/api/wrong-book/${STUDENT_ID}?page=${currentPage}&per_page=10&mastered=false`;
+  if (currentSubject) url += `&subject=${currentSubject}`;
+  if (dueOnly) url += `&due_only=true`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+  renderList(data.items);
+  renderPagination(data.total, data.per_page);
+}
+
+function renderList(items) {
+  const el = document.getElementById('wrongList');
+  if (!items.length) {
+    el.innerHTML = '<div class="text-center text-gray-400 py-12"><div class="text-4xl mb-2">✅</div><p>暂无错题！继续保持</p></div>';
+    return;
+  }
+  el.innerHTML = items.map(item => {
+    const q = item.question;
+    const now = new Date();
+    const reviewTime = new Date(item.next_review_at);
+    const isDue = reviewTime <= now;
+    return `
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex gap-2">
+          <span class="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">${item.subject}</span>
+          ${isDue ? '<span class="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">⏰ 待复习</span>' : ''}
+          <span class="text-xs text-gray-400">错了 ${item.wrong_count} 次 · 复习 ${item.review_count} 次</span>
+        </div>
+        <button onclick="deleteEntry(${item.id})" class="text-xs text-red-400 hover:text-red-600">删除</button>
+      </div>
+      ${q ? `
+        <div class="text-gray-800 mb-3 leading-relaxed">${q.content}</div>
+        ${item.student_note ? `<div class="text-xs bg-yellow-50 border border-yellow-100 rounded-lg px-3 py-2 text-yellow-700 mb-3">📝 ${item.student_note}</div>` : ''}
+        ${isDue ? `
+        <div class="flex gap-2">
+          <button onclick="reviewQuestion(${item.id}, '${encodeURIComponent(JSON.stringify(q))}')"
+                  class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded-xl text-sm font-medium transition-colors">
+            开始复习
+          </button>
+        </div>` : `<div class="text-xs text-gray-400">下次复习：${reviewTime.toLocaleDateString('zh-CN')}</div>`}
+      ` : '<div class="text-sm text-gray-400">题目数据已不可用</div>'}
+    </div>`;
+  }).join('');
+
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise([document.getElementById('wrongList')]);
+  }
+}
+
+function renderPagination(total, perPage) {
+  const pages = Math.ceil(total / perPage);
+  const el = document.getElementById('pagination');
+  if (pages <= 1) { el.innerHTML = ''; return; }
+  el.innerHTML = Array.from({length: pages}, (_, i) => i + 1).map(p =>
+    `<button onclick="goPage(${p})" class="px-3 py-1 rounded-lg text-sm ${p === currentPage ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}">${p}</button>`
+  ).join('');
+}
+
+function goPage(p) { currentPage = p; loadWrongBook(); }
+
+async function deleteEntry(id) {
+  if (!confirm('从错题本中删除此题？')) return;
+  await fetch(`/api/wrong-book/${id}`, {method: 'DELETE'});
+  loadWrongBook();
+}
+
+function reviewQuestion(entryId, encodedQ) {
+  const q = JSON.parse(decodeURIComponent(encodedQ));
+  // 简单的复习弹窗
+  const answer = prompt(`复习题目：\n\n${q.content}\n\n请输入你的答案：`);
+  if (answer === null) return;
+  const isCorrect = answer.trim().toUpperCase() === String(q.answer || '').toUpperCase();
+  fetch(`/api/wrong-book/${entryId}/review?is_correct=${isCorrect}`, {method: 'POST'})
+    .then(() => { alert(isCorrect ? '✅ 回答正确！' : `❌ 正确答案是：${q.answer}`); loadWrongBook(); });
+}
+
+loadWrongBook();
+</script>
+{% endblock %}

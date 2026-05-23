@@ -1,0 +1,132 @@
+{
+  "platforms": [
+    {
+      "name": "国家中小学智慧教育平台",
+      "url": "https://basic.smartedu.cn",
+      "desc": "教育部官方免费平台，提供教材电子版、微课视频、单元练习和同步习题",
+      "subjects": ["全科"],
+      "grades": [7, 8, 9],
+      "free": true,
+      "type": "official",
+      "features": ["电子教材", "微课视频", "练习题", "试卷"]
+    },
+    {
+      "name": "教育部基础教育资源网",
+      "url": "https://www.eduyun.cn",
+      "desc": "国家教育资源公共服务平台，提供免费课件、教案、教学视频",
+      "subjects": ["全科"],
+      "grades": [7, 8, 9],
+      "free": true,
+      "type": "official",
+      "features": ["课件下载", "教学视频", "教案"]
+    },
+    {
+      "name": "菁优网（数学专项）",
+      "url": "https://www.jyeoo.com",
+      "desc": "初中数学几何题库，题目丰富，含详细图解，部分免费",
+      "subjects": ["数学"],
+      "grades": [7, 8, 9],
+      "free": "partial",
+      "type": "question_bank",
+      "features": ["几何题库", "图解", "难题专区"]
+    },
+    {
+      "name": "沪江英语",
+      "url": "https://www.hujiang.com/junior",
+      "desc": "初中英语学习资源，语法讲解、词汇练习",
+      "subjects": ["英语"],
+      "grades": [7, 8, 9],
+      "free": "partial",
+      "type": "subject_platform",
+      "features": ["语法讲解", "词汇", "听力练习"]
+    },
+    {
+      "name": "语文网（初中版）",
+      "url": "https://www.yuwen.com.cn",
+      "desc": "初中语文学习，古诗文、现代文阅读资源",
+      "subjects": ["语文"],
+      "grades": [7, 8, 9],
+      "free": "partial",
+      "type": "subject_platform",
+      "features": ["古诗词", "文言文注释", "阅读理解"]
+    },
+    {
+      "name": "上海教育（沪教网）",
+      "url": "https://www.shmec.gov.cn",
+      "desc": "上海市教育委员会官方网站，提供上海中考政策、考纲、样卷",
+      "subjects": ["全科"],
+      "grades": [9],
+      "free": true,
+      "type": "official",
+      "features": ["中考考纲", "样卷", "政策通知"]
+    }
+  ],
+  "exam_papers": [
+    {
+      "year": 2024,
+      "type": "上海中考",
+      "subjects": ["语文", "数学", "英语", "物理", "化学"],
+      "desc": "2024年上海市初中毕业统一学业考试（中考）真题",
+      "search_keywords": "2024上海中考真题"
+    },
+    {
+      "year": 2023,
+      "type": "上海中考",
+      "subjects": ["语文", "数学", "英语", "物理", "化学"],
+      "desc": "2023年上海中考真题",
+      "search_keywords": "2023上海中考真题"
+    },
+    {
+      "year": 2022,
+      "type": "上海中考",
+      "subjects": ["语文", "数学", "英语", "物理", "化学"],
+      "desc": "2022年上海中考真题",
+      "search_keywords": "2022上海中考真题"
+    }
+  ],
+  "subject_links": {
+    "math": [
+      {
+        "title": "沪教版数学教材目录（官方）",
+        "url": "https://basic.smartedu.cn/tchMaterial/detail",
+        "desc": "教育部审定沪教版数学教材电子版",
+        "grades": [7, 8, 9],
+        "type": "textbook"
+      },
+      {
+        "title": "初中数学公式大全",
+        "url": "https://www.jyeoo.com/math",
+        "desc": "初中数学全部公式汇总，适合复习",
+        "grades": [7, 8, 9],
+        "type": "reference"
+      }
+    ],
+    "english": [
+      {
+        "title": "中考英语词汇表（1600词）",
+        "url": "https://basic.smartedu.cn",
+        "desc": "上海中考英语核心词汇表，含音标和例句",
+        "grades": [7, 8, 9],
+        "type": "vocabulary"
+      }
+    ],
+    "physics": [
+      {
+        "title": "初中物理公式汇总",
+        "url": "https://basic.smartedu.cn",
+        "desc": "初中物理全部公式，含单位和注意事项",
+        "grades": [8, 9],
+        "type": "reference"
+      }
+    ],
+    "chemistry": [
+      {
+        "title": "初中化学方程式大全",
+        "url": "https://basic.smartedu.cn",
+        "desc": "中考必备化学方程式汇总",
+        "grades": [9],
+        "type": "reference"
+      }
+    ]
+  }
+}
