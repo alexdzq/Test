@@ -127,10 +127,11 @@ public sealed partial class MainViewModel(IDeviceFinder finder, string modelDir,
             Work(title, "", 0);
             var source = _source;
             var library = _library;
-            var backup = await Task.Run(() => new BackupService(source, library).RunAsync(files,
-                Throttled<BackupProgress>(p => Work(title,
-                    $"{p.Done:N0} / {p.Total:N0}　{Names.Bytes(p.BytesDone)} / {Names.Bytes(p.BytesTotal)}　{p.Current}",
-                    p.BytesTotal == 0 ? 0 : 100.0 * p.BytesDone / p.BytesTotal)), ct), ct);
+            // 进度对象要在界面线程创建，回调才会回到界面线程。
+            var progress = Throttled<BackupProgress>(p => Work(title,
+                $"{p.Done:N0} / {p.Total:N0}　{Names.Bytes(p.BytesDone)} / {Names.Bytes(p.BytesTotal)}　{p.Current}",
+                p.BytesTotal == 0 ? 0 : 100.0 * p.BytesDone / p.BytesTotal));
+            var backup = await Task.Run(() => new BackupService(source, library).RunAsync(files, progress, ct), ct);
 
             await AnalyzeAsync(files, ct);
             BackupSummary = $"新备份 {backup.Copied:N0} 个文件，{backup.Skipped:N0} 个之前已备份。";
@@ -148,12 +149,12 @@ public sealed partial class MainViewModel(IDeviceFinder finder, string modelDir,
         Work(title, "第一次会比较久，结果会保存下来，下次只分析新照片", null);
         var library = _library!;
         var id = _source!.Id;
+        var progress = Throttled<AnalysisProgress>(p => Work(title, $"{p.Done:N0} / {p.Total:N0} 张，全部在这台电脑上完成",
+            p.Total == 0 ? 100 : 100.0 * p.Done / p.Total));
         var result = await Task.Run(() =>
         {
             _recognizer ??= new Recognizer(modelDir);
-            return new AnalysisService(library, _recognizer, id).RunAsync(AssetGrouper.Group(files), DateTime.Now,
-                Throttled<AnalysisProgress>(p => Work(title, $"{p.Done:N0} / {p.Total:N0} 张，全部在这台电脑上完成",
-                    p.Total == 0 ? 100 : 100.0 * p.Done / p.Total)), ct);
+            return new AnalysisService(library, _recognizer, id).RunAsync(AssetGrouper.Group(files), DateTime.Now, progress, ct);
         }, ct);
         _thumbs = new ThumbCache();
         _photos = result.Select(p => new PhotoVm(p, library.ThumbPath(p.PrimaryHash), _thumbs, this)).ToList();
@@ -362,9 +363,9 @@ public sealed partial class MainViewModel(IDeviceFinder finder, string modelDir,
             var chosen = _photos.Where(p => p.Selected).Select(p => p.Photo).ToList();
             var source = _source!;
             var library = _library!;
-            var r = await Task.Run(() => new CleanupService(source, library).RunAsync(chosen,
-                Throttled<CleanupProgress>(p => Work(title, $"{p.Done:N0} / {p.Total:N0}　{p.Current}",
-                    p.Done == 0 ? null : 100.0 * p.Done / p.Total)), ct), CancellationToken.None);
+            var progress = Throttled<CleanupProgress>(p => Work(title, $"{p.Done:N0} / {p.Total:N0}　{p.Current}",
+                p.Done == 0 ? null : 100.0 * p.Done / p.Total));
+            var r = await Task.Run(() => new CleanupService(source, library).RunAsync(chosen, progress, ct), CancellationToken.None);
 
             var gone = r.Deleted.ToHashSet();
             _photos = _photos.Where(p => !gone.Contains(p.Photo)).ToList();

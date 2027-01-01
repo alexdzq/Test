@@ -41,7 +41,12 @@ public sealed class WpdPhotoSource : IPhotoSource
     public WpdPhotoSource(MediaDevice device)
     {
         _device = device;
-        _device.Connect(MediaDeviceAccess.GenericRead | MediaDeviceAccess.GenericWrite);
+        try { _device.Connect(MediaDeviceAccess.GenericRead | MediaDeviceAccess.GenericWrite); }
+        catch (Exception)
+        {
+            // 手机不给写权限时仍可备份；之后删除会失败，并转为导出清单。
+            _device.Connect(MediaDeviceAccess.GenericRead);
+        }
         Name = WpdDeviceFinder.NameOf(device);
         var serial = string.IsNullOrWhiteSpace(device.SerialNumber) ? device.DeviceId : device.SerialNumber;
         // 数据库里只存序列号的哈希。
