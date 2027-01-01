@@ -1,0 +1,7 @@
+bin/
+obj/
+models/
+dist/
+.cache/
+*.db
+TestResults/
