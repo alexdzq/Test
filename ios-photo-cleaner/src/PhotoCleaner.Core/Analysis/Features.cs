@@ -72,7 +72,7 @@ public sealed class FeatureExtractor(Recognizer recognizer)
             Width = img.OriginalWidth, Height = img.OriginalHeight, TakenAt = img.TakenAt,
             HasCamera = img.HasCamera, IsScreenshot = screenshot,
             Sharpness = q.Sharpness, Brightness = q.Brightness, Contrast = q.Contrast, Hash = q.Hash,
-            Faces = recognizer.CountFaces(img.Face), Embedding = emb,
+            Faces = Classifier.LooksLikePet(labels) ? 0 : recognizer.CountFaces(img.Face), Embedding = emb,
             Text = needText ? recognizer.ReadText(img.Medium) : ""
         }, img.ThumbnailJpeg);
     }

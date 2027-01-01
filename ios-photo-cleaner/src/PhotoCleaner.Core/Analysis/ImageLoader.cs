@@ -95,7 +95,10 @@ public static class ImageLoader
         var (date, camera, shot) = ReadExif(exif);
 
         if (Math.Max(img.Width, img.Height) > MediumSide)
+        {
+            img.FilterType = FilterType.Triangle; // 缩小时比默认滤镜快，效果足够
             img.Resize(new MagickGeometry(MediumSide, MediumSide));
+        }
         var medium = Pixels(img);
 
         RgbImage clip;

@@ -72,7 +72,9 @@ public static class DuplicateFinder
             var id = next++;
             var maxSharp = Math.Max(1, g.Max(p => p.Features!.Sharpness));
             var maxFaces = g.Max(p => p.Features!.Faces);
-            var best = g.OrderByDescending(p => Score(p, maxSharp, maxFaces)).ThenByDescending(p => p.Asset.Size).First();
+            // 先排除明显不如同组清晰的，再比较人脸和分辨率；误认的人脸不能让模糊照片胜出。
+            var best = g.Where(p => p.Features!.Sharpness >= maxSharp * 0.6).DefaultIfEmpty(g.MaxBy(p => p.Features!.Sharpness)!)
+                .OrderByDescending(p => Score(p, maxSharp, maxFaces)).ThenByDescending(p => p.Asset.Size).First();
             foreach (var p in g)
             {
                 p.Group = id;

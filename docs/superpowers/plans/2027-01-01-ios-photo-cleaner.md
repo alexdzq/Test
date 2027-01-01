@@ -23,11 +23,11 @@
 5. 损坏或无法解码的图片 → 不中断整体流程，不建议删除。
 
 ## Tasks
-- [ ] **1 模型**：`tools/build_models.py` → `models/`（clip_visual_int8、labels.json、det、rec、face）。验收：量化前后同图余弦 > 0.95。
-- [ ] **2 数据与分组**：`DeviceFile`、`PhotoAsset`、`AssetGrouper.Group(files)`、`IPhotoSource`、`FolderPhotoSource`。测试：实况配对、IMG_E 编辑版、AAE、跨文件夹同号不合并、同号不同图不合并。
-- [ ] **3 备份**：`Library`(SQLite)、`BackupService.RunAsync`。测试：增量、断线续传、大小不符、损坏图片、同名冲突。
-- [ ] **4 特征**：`ImageLoader`、`QualityMetrics`、`ClipModel`、`FaceDetector`、`TextReader`、`FeatureExtractor`。测试：真实样图与渲染的中文截图。
-- [ ] **5 分类**：`Classifier.Classify(features, today)`、`SimilarGrouper`。测试：上表每一行规则、保护优先、30 天边界。
-- [ ] **6 清理**：`CleanupService.RunAsync`、`DeletionListExporter`。测试：首张失败即停、备份被改则拒绝、同编号文件未校验则拒绝、日志。
-- [ ] **7 界面与设备**：`WpdPhotoSource`（仅 Windows）、五步界面。验收：无头运行整个流程并截图。
-- [ ] **8 打包**：win-x64 自包含发布、Windows CI、中文使用说明。
+- [x] **1 模型**：`tools/build_models.py` → `models/`（clip_visual_int8、labels.json、det、rec、face）。验收：量化前后同图余弦 > 0.95。
+- [x] **2 数据与分组**：`DeviceFile`、`PhotoAsset`、`AssetGrouper.Group(files)`、`IPhotoSource`、`FolderPhotoSource`。测试：实况配对、IMG_E 编辑版、AAE、跨文件夹同号不合并、同号不同图不合并。
+- [x] **3 备份**：`Library`(SQLite)、`BackupService.RunAsync`。测试：增量、断线续传、大小不符、损坏图片、同名冲突。
+- [x] **4 特征**：`ImageLoader`、`QualityMetrics`、`ClipModel`、`FaceDetector`、`TextReader`、`FeatureExtractor`。测试：真实样图与渲染的中文截图。
+- [x] **5 分类**：`Classifier.Classify(features, today)`、`SimilarGrouper`。测试：上表每一行规则、保护优先、30 天边界。
+- [x] **6 清理**：`CleanupService.RunAsync`、`DeletionListExporter`。测试：首张失败即停、备份被改则拒绝、同编号文件未校验则拒绝、日志。
+- [x] **7 界面与设备**：`WpdPhotoSource`（仅 Windows）、五步界面。验收：无头运行整个流程并截图。
+- [x] **8 打包**：win-x64 自包含发布、Windows CI、中文使用说明。

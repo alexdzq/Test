@@ -107,4 +107,17 @@ public class CleanupTests
         Assert.Empty(r.Deleted);
         Assert.Equal(0, w.Source.Deletes);
     }
+
+    [Fact]
+    public async Task Refuses_when_part_of_live_photo_is_missing_from_listing()
+    {
+        using var w = new World();
+        w.AddImage("A/IMG_0001.JPG");
+        w.Add("A/IMG_0001.MOV", [1, 2, 3]);
+        await w.Backup();
+        var sel = await w.Selected();
+        File.Delete(Path.Combine(w.Phone, "A", "IMG_0001.MOV"));
+        Assert.Single((await w.Cleanup().RunAsync(sel, null, default)).Failures);
+        Assert.Equal(0, w.Source.Deletes);
+    }
 }

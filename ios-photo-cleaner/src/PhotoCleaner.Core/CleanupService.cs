@@ -95,6 +95,9 @@ public sealed class CleanupService(IPhotoSource source, Library library)
     {
         var onPhone = current[AssetGrouper.NumberKey(photo.Asset.Primary)].ToList();
         if (onPhone.Count == 0) return "手机上已经没有这张照片";
+        // 列表少了文件，可能是手机没读全；此时不能确定状态，宁可不删。
+        if (photo.Asset.Files.Any(f => onPhone.All(o => o.Path != f.Path)))
+            return "手机上的文件与备份时不一致，请重新备份";
         foreach (var f in onPhone)
         {
             if (!backups.TryGetValue(f.Path, out var b)) return $"{f.Name} 还没有备份";
@@ -102,7 +105,7 @@ public sealed class CleanupService(IPhotoSource source, Library library)
             if (!b.Decodable) return $"{f.Name} 的备份无法打开";
             var local = library.FullPath(b);
             if (!File.Exists(local)) return $"电脑上的备份 {b.LocalPath} 不见了";
-            if (await BackupService.HashAsync(local, ct) != b.Sha256) return $"电脑上的备份 {b.LocalPath} 已被改动";
+            if (await BackupService.HashAsync(local, ct) != b.Sha256) return $"电脑上的备份 {b.LocalPath} 已被改动。把它移走后重新备份即可";
         }
         return null;
     }

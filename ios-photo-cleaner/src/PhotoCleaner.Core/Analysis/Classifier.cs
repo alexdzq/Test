@@ -52,7 +52,9 @@ public static partial class Classifier
     [GeneratedRegex(@"[ \t]+")]
     private static partial Regex WhiteSpace();
 
-    public static bool HasImportantText(Features f) => Important().IsMatch(Clean(f.Text));
+    /// <summary>猫狗的脸有时会被人脸模型误认，画面明显是宠物时以画面为准。</summary>
+    public static bool LooksLikePet(IReadOnlyDictionary<string, double> p) =>
+        p["pet"] >= 0.5 && p["pet"] > 3 * (p["person"] + p["child"]);
 
     public static Verdict ForVideo(DeviceFile file, long size) =>
         size >= LargeVideoBytes
@@ -87,6 +89,9 @@ public static partial class Classifier
 
         if (docs >= 0.5)
             return Keep(Category.Document, "像是文件、证件或手写笔记", docs >= 0.8 ? Confidence.High : Confidence.Medium);
+
+        if (LooksLikePet(p))
+            return Keep(Category.Pet, "照片里有宠物", Confidence.High);
 
         var meme = p["meme"] + p["webimage"];
         if (f.Faces > 0)

@@ -108,4 +108,20 @@ public class ClassifierTests
         Assert.Equal(Category.LargeVideo, Classifier.ForVideo(f, 200L << 20).Category);
         Assert.Equal(Bucket.Keep, Classifier.ForVideo(f, (200L << 20) - 1).Bucket);
     }
+
+    [Fact]
+    public void Blurry_photo_never_beats_sharp_one_because_of_an_extra_face()
+    {
+        static AnalyzedPhoto P(string n, double sharp, int faces) => new()
+        {
+            Asset = new PhotoAsset(new DeviceFile(n, 1, Today), [new DeviceFile(n, 1, Today)], AssetKind.Photo),
+            Hashes = [n], PrimaryHash = n, TakenAt = Today, Verdict = new Verdict(Bucket.Keep, Category.People, Confidence.High, ""),
+            Features = Photo with { Sharpness = sharp, Faces = faces, Embedding = [1f, 0f] }
+        };
+        var blurry = P("a.jpg", 50, 1);
+        var sharp = P("b.jpg", 300, 0);
+        DuplicateFinder.Apply([blurry, sharp]);
+        Assert.True(sharp.IsBest);
+        Assert.Equal(Category.Similar, blurry.Verdict.Category);
+    }
 }
