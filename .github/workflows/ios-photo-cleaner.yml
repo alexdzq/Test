@@ -1,0 +1,83 @@
+name: iPhone 照片清理
+
+on:
+  push:
+    paths: ["ios-photo-cleaner/**", ".github/workflows/ios-photo-cleaner.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  AVALONIA_TELEMETRY_OPTOUT: 1
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios-photo-cleaner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ios-photo-cleaner/.cache
+          key: models-${{ hashFiles('ios-photo-cleaner/tools/build_models.py') }}
+      - name: 生成识别模型
+        env:
+          PYTHONUTF8: 1
+        run: |
+          pip install -r tools/requirements.txt
+          python tools/build_models.py
+      - name: 测试
+        run: |
+          dotnet test tests/PhotoCleaner.Tests -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:UI_SHOTS = "$PWD/dist/shots"
+          dotnet test tests/PhotoCleaner.UiTests -c Release
+      - name: 打包
+        run: |
+          dotnet publish src/PhotoCleaner.App -c Release -f net10.0-windows -r win-x64 --self-contained `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o dist/app
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # 识别组件依赖 VC++ 运行库，随程序附带，免得用户另外安装。
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Select-Object -Last 1
+          if (-not $crt) { throw "找不到 VC++ 运行库" }
+          Copy-Item "$crt\msvcp140*.dll", "$crt\vcruntime140*.dll" dist/app
+          Remove-Item dist/app/* -Include *.pdb, *.lib
+          Copy-Item README.md dist/app/使用说明.md
+          Get-ChildItem dist/app -Recurse -File | Select-Object Length, FullName
+      - name: 运行打包后的程序自检
+        run: |
+          $p = Start-Process dist/app/iPhonePhotoCleaner.exe -ArgumentList "--self-test" -WorkingDirectory $PWD -PassThru -Wait
+          Get-Content self-test.txt
+          if ($p.ExitCode) { exit $p.ExitCode }
+      - name: 启动界面，确认不会立刻退出
+        run: |
+          $p = Start-Process dist/app/iPhonePhotoCleaner.exe -PassThru
+          Start-Sleep 10
+          $log = "$env:LOCALAPPDATA/iPhonePhotoCleaner/error.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.HasExited) { throw "程序启动后退出，代码 $($p.ExitCode)" }
+          Stop-Process -Id $p.Id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iPhonePhotoCleaner-win-x64
+          path: ios-photo-cleaner/dist/app
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: ios-photo-cleaner/dist/shots
+          retention-days: 7
+          if-no-files-found: ignore

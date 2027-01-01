@@ -1,0 +1,252 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PhotoCleaner.App.ViewModels" xmlns:dev="using:PhotoCleaner.App.Device"
+        x:Class="PhotoCleaner.App.Views.MainWindow" x:DataType="vm:MainViewModel"
+        Title="iPhone 照片清理" Width="1200" Height="800" MinWidth="860" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Border.step"><Setter Property="Padding" Value="14,6"/><Setter Property="CornerRadius" Value="14"/></Style>
+    <Style Selector="Border.step.on"><Setter Property="Background" Value="{StaticResource AccentSoft}"/></Style>
+    <Style Selector="Border.step TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/></Style>
+    <Style Selector="Border.step.on TextBlock"><Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+
+    <Style Selector="ListBox#Rows ListBoxItem"><Setter Property="Padding" Value="0"/><Setter Property="Focusable" Value="False"/></Style>
+    <Style Selector="ListBox#Rows ListBoxItem /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+    <Style Selector="ListBox#Rows ListBoxItem:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+    <Style Selector="ListBox#Rows ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+
+    <Style Selector="ListBox#Cats ListBoxItem"><Setter Property="Padding" Value="12,7"/><Setter Property="CornerRadius" Value="6"/></Style>
+    <Style Selector="ListBox#Cats ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="{StaticResource AccentSoft}"/></Style>
+    <Style Selector="ListBox#Cats ListBoxItem:selected:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{StaticResource AccentSoft}"/></Style>
+    <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="SemiBold"/></Style>
+
+    <Style Selector="Border.photo">
+      <Setter Property="Background" Value="{StaticResource Card}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <Style Selector="Border.photo.sel"><Setter Property="BorderBrush" Value="{StaticResource Danger}"/><Setter Property="Background" Value="{StaticResource DangerSoft}"/></Style>
+    <Style Selector="Button.thumb"><Setter Property="Padding" Value="0"/><Setter Property="CornerRadius" Value="0"/><Setter Property="Background" Value="#E6EBED"/></Style>
+    <Style Selector="Border.overlay"><Setter Property="Background" Value="#990E1A1F"/></Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <!-- 步骤 -->
+    <Border Grid.Row="0" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,12">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Left" Classes="h2" Text="iPhone 照片清理" VerticalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+          <Border Classes="step" Classes.on="{Binding Step1}"><TextBlock Text="1 连接"/></Border>
+          <Border Classes="step" Classes.on="{Binding Step2}"><TextBlock Text="2 备份与识别"/></Border>
+          <Border Classes="step" Classes.on="{Binding Step3}"><TextBlock Text="3 挑选"/></Border>
+          <Border Classes="step" Classes.on="{Binding Step4}"><TextBlock Text="4 清理"/></Border>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Border Grid.Row="1" Background="{StaticResource DangerSoft}" Padding="24,10" IsVisible="{Binding HasError}">
+      <SelectableTextBlock Text="{Binding Error}" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+    </Border>
+
+    <!-- 1 连接 -->
+    <ScrollViewer Grid.Row="2" IsVisible="{Binding IsConnect}">
+      <StackPanel MaxWidth="720" Margin="24,36" Spacing="16">
+        <TextBlock Classes="h1" Text="先备份，再挑选，最后才删除"/>
+        <TextBlock Classes="muted" TextWrapping="Wrap"
+                   Text="照片只保存在你选的文件夹里，识别也在这台电脑上完成，不会上传。"/>
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{Binding DeviceText}"/>
+            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}" IsVisible="{Binding Devices.Count}" MinWidth="280"
+                      AutomationProperties.Name="选择手机">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="dev:FoundDevice"><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <StackPanel Spacing="8">
+              <TextBlock TextWrapping="Wrap" Text="1. 用数据线连接 iPhone，解锁，并在手机上点“信任”。"/>
+              <TextBlock TextWrapping="Wrap" Text="2. 在 iPhone 的“设置 → App → 照片”（旧系统是“设置 → 照片”）最下方，把“传输到 Mac 或 PC”设为“保留原片”。"/>
+              <TextBlock TextWrapping="Wrap" Text="3. 如果一直找不到手机，请从微软商店安装“Apple 设备”，然后重新插线。"/>
+            </StackPanel>
+            <Border Background="{StaticResource Warn}" CornerRadius="6" Padding="12,10">
+              <TextBlock TextWrapping="Wrap" Text="开启了“iCloud 照片”的手机通常不允许从电脑删除，只存在云端的原图也备份不到。这种情况下可以导出待删清单，在手机上删除。"/>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="备份到哪里"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="更改…" Click="PickFolder" Margin="12,0,0,0"/>
+              <TextBlock Text="{Binding BackupFolder}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding BackupFolder}"/>
+            </DockPanel>
+            <TextBlock Classes="muted" Text="{Binding FreeSpace}"/>
+          </StackPanel>
+        </Border>
+        <Button Classes="accent" Content="开始备份并识别" Command="{Binding StartCommand}" HorizontalAlignment="Left" FontSize="16" Padding="24,11"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- 2 / 4 进行中 -->
+    <StackPanel Grid.Row="2" IsVisible="{Binding IsWorking}" VerticalAlignment="Center" MaxWidth="560" Margin="24" Spacing="16">
+      <TextBlock Classes="h1" Text="{Binding WorkTitle}"/>
+      <ProgressBar Height="8" CornerRadius="4" Value="{Binding WorkPercent}" IsIndeterminate="{Binding WorkUnknown}"/>
+      <TextBlock Classes="muted" Text="{Binding WorkDetail}" TextTrimming="CharacterEllipsis"/>
+      <Button Content="取消" Command="{Binding CancelCommand}" IsEnabled="{Binding !Cancelling}" HorizontalAlignment="Left"/>
+    </StackPanel>
+
+    <!-- 3 挑选 -->
+    <Grid Grid.Row="2" IsVisible="{Binding IsReview}" ColumnDefinitions="248,*" RowDefinitions="Auto,*,Auto">
+      <Border Grid.ColumnSpan="2" Background="{StaticResource Warn}" Padding="24,10" IsVisible="{Binding HasWarning}">
+        <TextBlock Text="{Binding Warning}" TextWrapping="Wrap"/>
+      </Border>
+      <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <ListBox x:Name="Cats" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" Background="Transparent" Padding="8,12">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:CategoryVm">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Count}"/>
+                <Panel>
+                  <TextBlock Classes="head" Text="{Binding Name}" IsVisible="{Binding IsHeader}"/>
+                  <TextBlock Text="{Binding Name}" Margin="14,0,0,0" IsVisible="{Binding !IsHeader}"/>
+                </Panel>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,*">
+        <DockPanel Margin="24,18,24,10">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <Button Content="全选" Command="{Binding SelectAllCommand}" IsVisible="{Binding CanSelectAll}"/>
+            <Button Content="全不选" Command="{Binding SelectNoneCommand}"/>
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="h2" Text="{Binding ListTitle}"/>
+            <TextBlock Classes="muted" Text="{Binding ListHint}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+        <ListBox Grid.Row="1" x:Name="Rows" ItemsSource="{Binding Rows}" Background="Transparent" Padding="18,0,12,12"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.DataTemplates>
+            <DataTemplate x:DataType="vm:GroupRow">
+              <DockPanel Margin="6,14,6,4">
+                <Button DockPanel.Dock="Right" Content="只留推荐的" Command="{Binding SelectRestCommand}" Padding="12,5"/>
+                <TextBlock FontWeight="SemiBold" Text="{Binding Title}" VerticalAlignment="Center"/>
+              </DockPanel>
+            </DataTemplate>
+            <DataTemplate x:DataType="vm:CardsRow">
+              <ItemsControl ItemsSource="{Binding Cards}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PhotoVm">
+                    <Border Classes="photo" Classes.sel="{Binding Selected}" Width="168" Height="262" Margin="6">
+                      <Grid RowDefinitions="164,*">
+                        <Button Classes="thumb" Command="{Binding PreviewCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                AutomationProperties.Name="{Binding Accessible}" ToolTip.Tip="点击看大图">
+                          <Panel>
+                            <TextBlock Text="视频" Classes="muted" IsVisible="{Binding IsVideo}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Image Source="{Binding Thumb}" Stretch="{Binding ThumbStretch}"/>
+                          </Panel>
+                        </Button>
+                        <Border Background="#F2FFFFFF" CornerRadius="6" Padding="6,0,0,0" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Top">
+                          <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding CanSelect}" Content="删除" MinWidth="0" Padding="6,0,8,0"/>
+                        </Border>
+                        <Border Background="{StaticResource Accent}" CornerRadius="4" Padding="7,2" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsVisible="{Binding IsBest}">
+                          <TextBlock Text="推荐保留" Foreground="White" FontSize="12"/>
+                        </Border>
+                        <StackPanel Grid.Row="1" Margin="10,8" Spacing="3">
+                          <TextBlock Classes="small muted" Text="{Binding Title}"/>
+                          <TextBlock FontSize="13" Text="{Binding Reason}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Reason}"/>
+                          <TextBlock Classes="small muted" Text="{Binding Badge}"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </DataTemplate>
+          </ListBox.DataTemplates>
+        </ListBox>
+      </Grid>
+
+      <Border Grid.Row="2" Grid.ColumnSpan="2" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+            <Button Content="导出待删清单…" Click="Export" IsEnabled="{Binding SelectedCount}"/>
+            <Button Classes="danger" Content="从 iPhone 删除…" Command="{Binding AskDeleteCommand}"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SelectedText}"/>
+            <TextBlock Classes="small muted" Text="{Binding BackupSummary}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Classes="small" Foreground="{StaticResource Accent}" Text="{Binding Note}" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <!-- 4 结果 -->
+    <ScrollViewer Grid.Row="2" IsVisible="{Binding IsDone}">
+      <StackPanel MaxWidth="720" Margin="24,36" Spacing="16">
+        <TextBlock Classes="h1" Text="{Binding ResultTitle}" TextWrapping="Wrap"/>
+        <TextBlock Classes="muted" Text="{Binding ResultDetail}" TextWrapping="Wrap"/>
+        <Border Background="{StaticResource Warn}" CornerRadius="8" Padding="16" IsVisible="{Binding HasStopReason}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{Binding StopReason}" TextWrapping="Wrap"/>
+            <Button Content="导出待删清单…" Click="Export" IsEnabled="{Binding SelectedCount}"/>
+            <TextBlock Classes="small" Text="{Binding Note}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" IsVisible="{Binding HasFailures}">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="没有删除的照片"/>
+            <ItemsControl ItemsSource="{Binding Failures}">
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Classes="accent" Content="继续挑选" Command="{Binding BackToReviewCommand}"/>
+          <Button Content="回到开始" Command="{Binding RestartCommand}"/>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- 大图 -->
+    <Border Grid.RowSpan="3" Classes="overlay" IsVisible="{Binding HasPreview}">
+      <Grid RowDefinitions="*,Auto" Margin="40,28" DataContext="{Binding}">
+        <Image Source="{Binding PreviewImage}" Stretch="Uniform" StretchDirection="DownOnly"/>
+        <Border Grid.Row="1" Classes="card" Margin="0,16,0,0" HorizontalAlignment="Center" Padding="16,10">
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel VerticalAlignment="Center" MaxWidth="460">
+              <TextBlock Text="{Binding Preview.Reason}" TextWrapping="Wrap"/>
+              <TextBlock Classes="small muted" Text="{Binding Preview.Title}"/>
+            </StackPanel>
+            <CheckBox Content="删除" IsChecked="{Binding Preview.Selected}" IsEnabled="{Binding Preview.CanSelect}"/>
+            <Button Content="关闭" Command="{Binding ClosePreviewCommand}" IsCancel="True"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- 确认删除 -->
+    <Border Grid.RowSpan="3" Classes="overlay" IsVisible="{Binding Confirming}">
+      <Border Classes="card" MaxWidth="520" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h1" FontSize="22" Text="{Binding ConfirmTitle}" TextWrapping="Wrap"/>
+          <TextBlock TextWrapping="Wrap" Text="每张照片都会先核对电脑上的备份，再从手机删除。从电脑删除的照片可能不会进入手机的“最近删除”，到时只能从备份里找回。"/>
+          <Border Background="{StaticResource DangerSoft}" CornerRadius="6" Padding="12,10" IsVisible="{Binding HasConfirmWarning}">
+            <TextBlock Text="{Binding ConfirmWarning}" TextWrapping="Wrap" Foreground="{StaticResource Danger}"/>
+          </Border>
+          <TextBlock Classes="muted" TextWrapping="Wrap" Text="第一次使用时，建议先选一两张试一下，在手机上确认结果。"/>
+          <CheckBox IsChecked="{Binding Confirmed}" Content="我已经看过选中的照片"/>
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="取消" Command="{Binding CancelDeleteCommand}"/>
+            <Button Classes="danger" Content="删除" Command="{Binding DeleteCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</Window>
